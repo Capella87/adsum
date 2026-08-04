@@ -89,7 +89,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = env('TIMEZONE', default='UTC')
 
 USE_I18N = True
 
@@ -138,36 +138,32 @@ LOGGING = {
         },
     },
     'formatters': {
-        'django': {
-            '()': 'django.utils.log.ServerFormatter',
-            'format': '[{levelname} {asctime}] {message}',
-            'style': '{',
-            'datefmt': '%Y-%m-%d %H:%M:%S',
-        },
-        'console_utc': {
+        'consoleformatter': {
             '()': 'config.logging_config.TimezoneAwareFormatter',
             'fmt': '[{levelname} {asctime}] {message}',
-            'datefmt': '%Y-%m-%d %H:%M:%S',
-            'timezone': 'UTC',
+            'datefmt': '%Y-%m-%d %H:%M:%S %z',
+            'timezone': TIME_ZONE,
             'style': '{',
         },
         'fileformatter': {
-            '()': 'config.logging_config.CleanFormatter',
-            'format': '{asctime} {levelname} {module} {message}',
+            '()': 'config.logging_config.TimezoneAwareFormatter',
+            'fmt': '{asctime} {levelname} {module} {message}',
             'style': '{',
-            'datefmt': '%Y-%m-%d %H:%M:%S',
+            'datefmt': '%Y-%m-%d %H:%M:%S %z',
+            'timezone': TIME_ZONE,
         },
         'verbose': {
-            '()': 'config.logging_config.CleanFormatter',
-            'format': '{asctime} {levelname} {name} {message}',
+            '()': 'config.logging_config.TimezoneAwareFormatter',
+            'fmt': '{asctime} {levelname} {name} {message}',
             'style': '{',
-            'datefmt': '%Y-%m-%d %H:%M:%S',
+            'datefmt': '%Y-%m-%d %H:%M:%S %z',
+            'timezone': TIME_ZONE,
         },
     },
     'handlers': {
         'console': {
             'class': 'logging.StreamHandler',
-            'formatter': 'console_utc',
+            'formatter': 'consoleformatter',
         },
         'file': {
             '()': 'config.logging_config.CustomTimedRotatingFileHandler',

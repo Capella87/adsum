@@ -20,6 +20,7 @@ This project is my boilerplate for future Django projects. Also contains a sampl
 ### Optional
 * `CUSTOM_ENV_NAME` (OS environment variables) - The name of the environment file to use. The default value is `.env`.
 * `DB_TEST_NAME` (.env) - The database name for testing. The default value is `adsum_test`.
+* `TIMEZONE` (.env) - The timezone for Django. The default value is `UTC`.
 
 ### References
 * [Django settings](https://docs.djangoproject.com/en/5.0/topics/settings/)
