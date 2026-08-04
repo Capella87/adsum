@@ -178,15 +178,6 @@ LOGGING = {
     }
 }
 
-# Add database query logging in debug mode
-if DEBUG:
-    LOGGING['loggers']['django.db.backends'] = {
-        'handlers': ['console', 'db_file'],
-        'level': os.getenv('DJANGO_LOG_LEVEL', 'INFO'),
-        'propagate': False,
-    }
-
-
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
