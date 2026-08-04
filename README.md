@@ -1,7 +1,13 @@
-# Ad Sum
-Ad Sum; **I am present**.
+# Ad Sum - Boilerplate for Django 6
+Ad Sum(AD-sum); **I am present** in Latin.
 
-This project is my boilerplate for future Django projects. Also contains a sample app and a sample API endpoint.
+This project is my boilerplate code for future Django projects. It also contains a sample app and a sample API endpoint.
+
+## Requirements
+* Python 3.14
+* PostgreSQL 16 or later (18 used in this repository)
+* Django 6.0 or later
+* Django REST Framework 3.15 or later (3.17.1 used in this repository)
 
 ## Environment Variables
 ### Mandatory
@@ -22,7 +28,14 @@ This project is my boilerplate for future Django projects. Also contains a sampl
 * `DB_TEST_NAME` (.env) - The database name for testing. The default value is `adsum_test`.
 * `TIMEZONE` (.env) - The timezone for Django. The default value is `UTC`.
 
-### References
-* [Django settings](https://docs.djangoproject.com/en/5.0/topics/settings/)
+## References
+* [Django settings](https://docs.djangoproject.com/en/6.0/topics/settings/)
 * [Django Project Structure Best Practices: A Production-Ready Guide](https://dev.to/alansomathew/django-project-structure-best-practices-a-production-ready-guide-3io3)
 * [Django REST Framework Settings](https://www.django-rest-framework.org/api-guide/settings)
+
+## License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+© 2026 Capella87
