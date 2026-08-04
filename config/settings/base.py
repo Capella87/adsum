@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 import environ
 import os
 import time
+import logging.config
 
 from datetime import datetime
 from pathlib import Path
@@ -21,7 +22,7 @@ env = environ.Env(DEBUG=(bool, False))
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
-environ.Env.read_env(os.path.join(BASE_DIR, env('CUSTOM_ENV_NAME', '.env')))
+environ.Env.read_env(os.path.join(BASE_DIR, env('CUSTOM_ENV_NAME', default='.env')))
 
 
 # Quick-start development settings - unsuitable for production
@@ -83,28 +84,39 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
+# Internationalization
+# https://docs.djangoproject.com/en/6.0/topics/i18n/
+
+LANGUAGE_CODE = 'en-us'
+
+TIME_ZONE = 'UTC'
+
+USE_I18N = True
+
+USE_TZ = True
+
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
+# When use set multiple databases, you MUST add an argument `--database` with the name of the database you set in each migration.
+# Do not set custom database profile on this file.
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'HOST': env('DB_HOST', default='localhost'),
+        'PORT': env('DB_PORT', default='5432'),
+        'NAME': env('DB_NAME', default='adsum'),
+        'USER': env('DB_USER', default='admin'),
+        'PASSWORD': env('DB_PASSWORD'),
+        'TEST': {
+            'NAME': env('DB_TEST_NAME', default='test_adsum'),
+        }
     }
 }
 
-# Logging
-def namer(name):
-    """
-    Rename log files with timestamp when rotating.
-    Converts django.2026-08-04.log to django.2026-08-04_12-30-45.log
-    """
-
-    base, ext = os.path.splitext(name)
-    timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
-    return f"{base}.{timestamp}{ext}"
-
+# Logging Configuration
+from config.logging_config import namer, CleanFormatter, TimezoneAwareFormatter, CustomTimedRotatingFileHandler
 
 # Generate log filenames with timestamp
 
@@ -240,18 +252,6 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
-
-
-# Internationalization
-# https://docs.djangoproject.com/en/6.0/topics/i18n/
-
-LANGUAGE_CODE = 'en-us'
-
-TIME_ZONE = 'UTC'
-
-USE_I18N = True
-
-USE_TZ = True
 
 
 # Static files (CSS, JavaScript, Images)

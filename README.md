@@ -1,9 +1,27 @@
 # Ad Sum
-Ad Sum; I am present
+Ad Sum; **I am present**.
+
+This project is my boilerplate for future Django projects. Also contains a sample app and a sample API endpoint.
 
 ## Environment Variables
 ### Mandatory
 * `DJANGO_SETTINGS_MODULE` (OS environment variables) - The Django settings module to use. I've separated settings file into multiple files for modes. The default value is `config.settings.production`.
+* `DEBUG` (.env) - The debug mode for Django. The default value is `False`.
+* `DJANGO_LOG_LEVEL` (.env) - The log level for Django. The default value is `INFO`.
+* `SECRET_KEY` (.env) - The secret key for Django. You MUST set this value, otherwise the app won't work at all. You can generate a secret key using the following command with venv activated: `python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'`.
+* `DB_HOST` (.env) - The database host. The default value is `localhost`.
+* `DB_PORT` (.env) - The database port. The default value is `5432`.
+* `DB_NAME` (.env) - The database name. The default value is `adsum`.
+* `DB_USER` (.env) - The database user. The default value is `manager`.
+* `DB_PASSWORD` (.env) - The database password. The default value is an empty value. You MUST set this value, otherwise the app won't work at all.
+* `ALLOWED_HOSTS` (.env) - The allowed hosts for Django. The default value is an empty value. You MUST set this value, otherwise the app won't work at all.
+
 
 ### Optional
 * `CUSTOM_ENV_NAME` (OS environment variables) - The name of the environment file to use. The default value is `.env`.
+* `DB_TEST_NAME` (.env) - The database name for testing. The default value is `adsum_test`.
+
+### References
+* [Django settings](https://docs.djangoproject.com/en/5.0/topics/settings/)
+* [Django Project Structure Best Practices: A Production-Ready Guide](https://dev.to/alansomathew/django-project-structure-best-practices-a-production-ready-guide-3io3)
+* [Django REST Framework Settings](https://www.django-rest-framework.org/api-guide/settings)
