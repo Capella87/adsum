@@ -119,13 +119,11 @@ DATABASES = {
 from config.logging_config import namer, CleanFormatter, TimezoneAwareFormatter, CustomTimedRotatingFileHandler
 
 # Generate log filenames with timestamp
-
 LOG_DIR = env('LOG_DIR', default=os.path.join(BASE_DIR, 'logs'))
 os.makedirs(LOG_DIR, exist_ok=True)
 timestamp = datetime.now().strftime('%Y-%m-%d')
 
 DJANGO_LOG_FILE = os.path.join(LOG_DIR, f'django.{timestamp}.log')
-
 DJANGO_DB_LOG_FILE = os.path.join(LOG_DIR, f'django-db.{timestamp}.log')
 
 LOGGING = {
@@ -146,13 +144,22 @@ LOGGING = {
             'style': '{',
             'datefmt': '%Y-%m-%d %H:%M:%S',
         },
+        'console_utc': {
+            '()': 'config.logging_config.TimezoneAwareFormatter',
+            'fmt': '[{levelname} {asctime}] {message}',
+            'datefmt': '%Y-%m-%d %H:%M:%S',
+            'timezone': 'UTC',
+            'style': '{',
+        },
         'fileformatter': {
-            'format': '{levelname} {asctime} {module} {message}',
+            '()': 'config.logging_config.CleanFormatter',
+            'format': '{asctime} {levelname} {module} {message}',
             'style': '{',
             'datefmt': '%Y-%m-%d %H:%M:%S',
         },
         'verbose': {
-            'format': '{levelname} {asctime} {name} {message}',
+            '()': 'config.logging_config.CleanFormatter',
+            'format': '{asctime} {levelname} {name} {message}',
             'style': '{',
             'datefmt': '%Y-%m-%d %H:%M:%S',
         },
@@ -160,10 +167,10 @@ LOGGING = {
     'handlers': {
         'console': {
             'class': 'logging.StreamHandler',
-            'formatter': 'django'
+            'formatter': 'console_utc',
         },
         'file': {
-            'class': 'logging.handlers.TimedRotatingFileHandler',
+            '()': 'config.logging_config.CustomTimedRotatingFileHandler',
             'filename': DJANGO_LOG_FILE,
             'when': 'midnight',
             'interval': 30,
@@ -172,7 +179,7 @@ LOGGING = {
             'namer': namer,
         },
         'db_file': {
-            'class': 'logging.handlers.TimedRotatingFileHandler',
+            '()': 'config.logging_config.CustomTimedRotatingFileHandler',
             'filename': DJANGO_DB_LOG_FILE,
             'when': 'midnight',
             'interval': 30,

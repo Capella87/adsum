@@ -10,7 +10,7 @@ INTERNAL_IPS = ['127.0.0.1', 'localhost']
 
 # Add database query logging in debug mode
 LOGGING['loggers']['django.db.backends'] = {
-    'handlers': ['console', 'db_file'],
+    'handlers': ['db_file'],
     'level': os.getenv('DJANGO_LOG_LEVEL', 'INFO'),
     'propagate': False,
 }
