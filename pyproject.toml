@@ -1,7 +1,7 @@
 [project]
 name = "adsum"
 version = "0.1.0"
-description = """Django Backend Testingbed Project.
+description = """Django Backend Template Project developed by Capella87.
 Ad Sum means 'I am present' in Latin."""
 readme = "README.md"
 requires-python = ">=3.14"
