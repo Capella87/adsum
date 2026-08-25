@@ -28,6 +28,17 @@ This project is my boilerplate code for future Django projects. It also contains
 * `DB_TEST_NAME` (.env) - The database name for testing. The default value is `adsum_test`.
 * `TIMEZONE` (.env) - The timezone for Django. The default value is `UTC`.
 
+## Roadmap
+* [] Custom ProblemDetails class for DRF
+* [] Rate Limiting
+* [] **Authentication and Authorization** with AllAuth or dj-rest-auth
+* [] CSRF Protection
+* [x] CORS Protection
+* [x] Docker Support
+* [] DevContainer Support
+* [] Add Reverse Proxy along with NGINX and WSGI server
+* [] Bot protection
+
 ## References
 * [Django settings](https://docs.djangoproject.com/en/6.0/topics/settings/)
 * [Django Project Structure Best Practices: A Production-Ready Guide](https://dev.to/alansomathew/django-project-structure-best-practices-a-production-ready-guide-3io3)

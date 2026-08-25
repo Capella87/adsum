@@ -14,3 +14,27 @@ LOGGING['loggers']['django.db.backends'] = {
     'level': os.getenv('DJANGO_LOG_LEVEL', 'INFO'),
     'propagate': False,
 }
+
+# CORS settings
+
+CORS_ALLOW_ALL_ORIGINS = True
+
+CORS_ALLOWED_ORIGINS += [
+
+]
+
+CORS_ALLOW_ORIGIN_REGEXES += [
+
+]
+
+CORS_URLS_REGEX = ''
+
+CORS_ALLOW_HEADERS += [
+
+]
+
+CORS_EXPOSE_HEADERS += [
+
+]
+
+CORS_ALLOW_PRIVATE_NETWORK = True

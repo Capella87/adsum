@@ -50,6 +50,9 @@ INSTALLED_APPS = [
 
     # 3rd party apps
     'rest_framework',
+    'guardian',
+    'django_filters',
+    'corsheaders'
 
     # Local apps
 ]
@@ -62,6 +65,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -93,6 +98,45 @@ TIME_ZONE = env('TIMEZONE', default='UTC')
 USE_I18N = True
 
 USE_TZ = True
+
+# CORS - django-cors-headers configuration
+CORS_ALLOW_ALL_ORIGINS = False
+
+CORS_ALLOWED_ORIGINS = []
+
+CORS_ALLOW_ORIGIN_REGEXES = []
+
+CORS_URLS_REGEX = ''
+
+CORS_ALLOW_METHODS = [
+    'GET',
+    'POST',
+    'PUT',
+    'PATCH',
+    'DELETE',
+    'OPTIONS',
+]
+
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'authorization',
+    'content-type',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+
+    # Your custom headers go here or profile configuration:
+]
+
+CORS_EXPOSE_HEADERS = [
+
+]
+
+CORS_PREFLIGHT_MAX_AGE = 86400
+
+CORS_ALLOW_CREDENTIALS = True
+
+CORS_ALLOW_PRIVATE_NETWORK = False
 
 
 # Database
@@ -195,6 +239,13 @@ LOGGING = {
         },
     }
 }
+
+# Authentication Backends
+AUTHENTICATION_BACKENDS = (
+    'django.contrib.auth.backends.ModelBackend',
+    'guardian.backends.ObjectPermissionBackend',
+
+)
 
 # REST Framework
 
