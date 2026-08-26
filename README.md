@@ -11,7 +11,7 @@ This project is my boilerplate code for future Django projects. It also contains
 
 ## Environment Variables
 ### Mandatory
-* `DJANGO_SETTINGS_MODULE` (OS environment variables) - The Django settings module to use. I've separated settings file into multiple files for modes. The default value is `config.settings.production`.
+* `DJANGO_SETTINGS_MODULE` (**OS environment variables** and .env) - The Django settings module to use. I've separated settings file into multiple files for modes. The default value is `config.settings.development`. In container environment, you MUST set this value on .env. In bare-metal, you should set this value in your OS environment variables manually.
 * `DEBUG` (.env) - The debug mode for Django. The default value is `False`.
 * `DJANGO_LOG_LEVEL` (.env) - The log level for Django. The default value is `INFO`.
 * `SECRET_KEY` (.env) - The secret key for Django. You MUST set this value, otherwise the app won't work at all. You can generate a secret key using the following command with venv activated: `python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'`.
