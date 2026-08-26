@@ -38,3 +38,14 @@ CORS_EXPOSE_HEADERS += [
 ]
 
 CORS_ALLOW_PRIVATE_NETWORK = True
+
+
+# Static file configuration for development
+
+STATIC_URL = 'static/'
+
+STATIC_ROOT = BASE_DIR / 'static'
+
+MEDIA_URL = 'media/'
+
+MEDIA_ROOT = BASE_DIR / 'media'
