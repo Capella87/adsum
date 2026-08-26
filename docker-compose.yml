@@ -10,13 +10,19 @@ services:
       POSTGRES_HOST: ${DB_HOST}
     volumes:
       - postgres_data:/var/lib/postgresql
+    # Loopback only: reach it with `docker compose exec db psql`, or from a local
+    # client through `ssh -L 5432:127.0.0.1:5432 user@server`.
     ports:
-      - '5432:5432'
+      - '127.0.0.1:5432:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      interval: 5s
+      retries: 10
   web:
     build:
       context: .
     image: adsum/app
-    command: sh -c 'uv run --no-dev manage.py collectstatic --noinput && uv run --no-dev manage.py migrate && hypercorn adsum.asgi:application --config ./hypercornconfig.toml'
+    command: sh -c 'uv run --no-dev manage.py collectstatic --noinput && uv run --no-dev manage.py migrate && hypercorn config.asgi:application --config ./hyperconfig.toml'
     volumes:
       # - .:/app # Uncomment for local development
       - webstatic:/app/static
@@ -26,27 +32,34 @@ services:
       - 8000
     env_file:
       - .env
+    environment:
+      DB_HOST: db
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     restart: always
   nginx:
-    image: macbre/nginx-http3:latest
-    ports:
-      - '8000:80/tcp'
-      - '8000:80/udp'
-      - '8081:443/tcp'  # Expose HTTPS
-      - '8081:443/udp'
-    # configuration
+    image: nginx:alpine
     restart: always
-    user: '0:0' # run as root to bind low ports
+    # Traefik reaches nginx over the traefik network. Loopback-only so this stays a
+    # local debug door and never a public path around Traefik's TLS and middleware.
+    ports:
+      - '127.0.0.1:8000:80' # You MUST disable this port on production because current NGINX config is for behind Traefik reverse proxy.
     volumes:
       - ./nginxdev.conf:/etc/nginx/nginx.conf:ro
       - webstatic:/static:ro
       - webmedia:/media:ro
       - weblog:/var/log/nginx
-      - ./certs:/etc/nginx/certs:ro  # Mount SSL certs
+    networks:
+      - default
+      # - traefik
     depends_on:
       - web
+# Enable this if you want to use Traefik as a reverse proxy for your Django app. Make sure to create the traefik network first using `docker network create traefik`.
+# networks:
+  # Traefik lives elsewhere: docker network create traefik
+  # traefik:
+    # external: true
 volumes:
   postgres_data:
   webstatic:
