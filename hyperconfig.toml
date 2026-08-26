@@ -1,4 +1,6 @@
 workers = 1
-debug = false
 bind = '0.0.0.0:8000'
+
+# You must set these settings to false in production
+debug = true
 use_reload = true

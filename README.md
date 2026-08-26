@@ -32,6 +32,10 @@ Below 3 variables are used for PostgreSQL image's own entrypoint. These are for 
 * `POSTGRES_USER` (.env) - The database user for PostgreSQL.
 * `POSTGRES_PASSWORD` (.env) - The database password for PostgreSQL.
 
+### Others
+
+You MUST set two configurations for Hypercorn in `hyperconfig.toml` file. The default values are `debug = true` and `use_reload = true`. It is highly recommended to set these values to `false` in production.
+
 ## Roadmap
 * [ ] Custom ProblemDetails class for DRF
 * [ ] Rate Limiting
