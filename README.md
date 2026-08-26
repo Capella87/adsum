@@ -38,13 +38,12 @@ You MUST set two configurations for Hypercorn in `hyperconfig.toml` file. The de
 
 ## Roadmap
 * [ ] Custom ProblemDetails class for DRF
+* [ ] OpenAPI Documentation with `drf-spectacular`
 * [ ] Rate Limiting
 * [ ] **Authentication and Authorization** with AllAuth or dj-rest-auth
 * [x] CORS Protection
 * [x] Docker Support
 * [x] DevContainer Support
-* [ ] Add Reverse Proxy along with NGINX and WSGI server
-* [ ] Bot protection
 
 ## References
 * [Django settings](https://docs.djangoproject.com/en/6.0/topics/settings/)
