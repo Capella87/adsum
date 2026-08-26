@@ -15,6 +15,10 @@ LOGGING['loggers']['django.db.backends'] = {
     'propagate': False,
 }
 
+
+# Spectacular settings for development
+SPECTACULAR_SETTINGS['SERVE_INCLUDE_SCHEMA'] = True
+
 # CORS settings
 
 CORS_ALLOW_ALL_ORIGINS = True

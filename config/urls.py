@@ -16,7 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView
+from config.settings.base import DEBUG
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 ]
+
+if DEBUG:
+    urlpatterns += [
+        path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+        path('api/docs/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
+    ]

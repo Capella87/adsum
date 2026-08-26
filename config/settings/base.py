@@ -52,7 +52,9 @@ INSTALLED_APPS = [
     'rest_framework',
     'guardian',
     'django_filters',
-    'corsheaders'
+    'corsheaders',
+    'drf_spectacular',
+    'drf_spectacular_sidecar'
 
     # Local apps
 ]
@@ -270,6 +272,8 @@ REST_FRAMEWORK = {
         'rest_framework.renderers.BrowsableAPIRenderer',
     ],
 
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+
     'DEFAULT_PARSER_CLASSES': [
         'rest_framework.parsers.JSONParser',
         'rest_framework.parsers.FormParser',
@@ -296,6 +300,24 @@ REST_FRAMEWORK = {
     'STRICT_JSON': True,
 
 }
+
+
+# Spectacular Settings
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Adsum API',
+    'DESCRIPTION': 'Adsum API Documentation',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+
+    # OTHER SETTINGS
+    'SWAGGER_UI_DIST': 'SIDECAR',
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
+
+    # Will be changed to latest from jsdelivr when Redoc 3.0 is released.
+    'REDOC_DIST': 'SIDECAR',
+}
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators

@@ -12,6 +12,7 @@ dependencies = [
     "django-filter>=26.1",
     "django-guardian>=3.3.3",
     "djangorestframework>=3.18.0",
+    "drf-spectacular[sidecar]>=0.30.0",
     "hypercorn[h3]>=0.18.0",
     "markdown>=3.10.3",
     "psycopg[binary]>=3.3.4",
