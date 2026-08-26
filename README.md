@@ -22,22 +22,25 @@ This project is my boilerplate code for future Django projects. It also contains
 * `DB_PASSWORD` (.env) - The database password. The default value is an empty value. You MUST set this value, otherwise the app won't work at all.
 * `ALLOWED_HOSTS` (.env) - The allowed hosts for Django. The default value is an empty value. You MUST set this value, otherwise the app won't work at all.
 
-
 ### Optional
 * `CUSTOM_ENV_NAME` (OS environment variables) - The name of the environment file to use. The default value is `.env`.
 * `DB_TEST_NAME` (.env) - The database name for testing. The default value is `adsum_test`.
 * `TIMEZONE` (.env) - The timezone for Django. The default value is `UTC`.
 
+Below 3 variables are used for PostgreSQL image's own entrypoint. These are for Dev container support. You MUST set these values when using Dev container.
+* `POSTGRES_DB` (.env) - The database name for PostgreSQL.
+* `POSTGRES_USER` (.env) - The database user for PostgreSQL.
+* `POSTGRES_PASSWORD` (.env) - The database password for PostgreSQL.
+
 ## Roadmap
-* [] Custom ProblemDetails class for DRF
-* [] Rate Limiting
-* [] **Authentication and Authorization** with AllAuth or dj-rest-auth
-* [] CSRF Protection
+* [ ] Custom ProblemDetails class for DRF
+* [ ] Rate Limiting
+* [ ] **Authentication and Authorization** with AllAuth or dj-rest-auth
 * [x] CORS Protection
 * [x] Docker Support
-* [] DevContainer Support
-* [] Add Reverse Proxy along with NGINX and WSGI server
-* [] Bot protection
+* [x] DevContainer Support
+* [ ] Add Reverse Proxy along with NGINX and WSGI server
+* [ ] Bot protection
 
 ## References
 * [Django settings](https://docs.djangoproject.com/en/6.0/topics/settings/)
