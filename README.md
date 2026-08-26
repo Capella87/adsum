@@ -38,7 +38,9 @@ You MUST set two configurations for Hypercorn in `hyperconfig.toml` file. The de
 
 ## Roadmap
 * [ ] Custom ProblemDetails class for DRF
-* [ ] OpenAPI Documentation with `drf-spectacular`
+* [x] OpenAPI Documentation with `drf-spectacular`
+* [ ] Simple CI/CD with GitHub Actions
+* [ ] Sample **Testing** with `pytest` and `pytest-django`
 * [ ] Rate Limiting
 * [ ] **Authentication and Authorization** with AllAuth or dj-rest-auth
 * [x] CORS Protection
