@@ -1,0 +1,21 @@
+services:
+  adsum-devcontainer:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+    - ..:/workspaces:cached
+    network_mode: service:dev-db
+    command: sleep infinity # uv sync --locked --all-groups &&
+    env_file:
+    - ../.env
+
+  dev-db:
+    image: postgres:18
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    env_file:
+      - ../.env
+volumes:
+  postgres_data:
