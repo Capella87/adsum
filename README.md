@@ -26,6 +26,11 @@ This project is my boilerplate code for future Django projects. It also contains
 * `CUSTOM_ENV_NAME` (OS environment variables) - The name of the environment file to use. The default value is `.env`.
 * `DB_TEST_NAME` (.env) - The database name for testing. The default value is `adsum_test`.
 * `TIMEZONE` (.env) - The timezone for Django. The default value is `UTC`.
+* `LOG_DIR` (.env) - The directory for log files. The default value is `logs/` under the project root.
+* `LOG_BACKUP_COUNT` (.env) - The maximum number of past monthly log files kept per log (the current month's file is not counted). `0` disables the limit. The default value is `12`.
+* `LOG_RETENTION_MONTHS` (.env) - Past monthly log files older than this many months are deleted. `0` disables the limit. The default value is `12`.
+
+Log files are rotated monthly: `django.log` is written as `logs/django.YYYY-MM.log` (month in `TIMEZONE`), and a new file starts at the first record of each month.
 
 Below 3 variables are used for PostgreSQL image's own entrypoint. These are for Dev container support. You MUST set these values when using Dev container.
 * `POSTGRES_DB` (.env) - The database name for PostgreSQL.

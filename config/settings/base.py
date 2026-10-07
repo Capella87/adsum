@@ -12,9 +12,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 import environ
 import os
 import time
-import logging.config
 
-from datetime import datetime
 from pathlib import Path
 
 env = environ.Env(DEBUG=(bool, False))
@@ -170,15 +168,17 @@ DATABASES = {
 }
 
 # Logging Configuration
-from config.logging_config import namer, CleanFormatter, TimezoneAwareFormatter, CustomTimedRotatingFileHandler
-
-# Generate log filenames with timestamp
 LOG_DIR = env('LOG_DIR', default=os.path.join(BASE_DIR, 'logs'))
 os.makedirs(LOG_DIR, exist_ok=True)
-timestamp = datetime.now().strftime('%Y-%m-%d')
 
-DJANGO_LOG_FILE = os.path.join(LOG_DIR, f'django.{timestamp}.log')
-DJANGO_DB_LOG_FILE = os.path.join(LOG_DIR, f'django-db.{timestamp}.log')
+# MonthlyRotatingFileHandler turns 'django.log' into 'django.YYYY-MM.log' and
+# starts a new file each calendar month (month computed in TIME_ZONE).
+# Past monthly files are deleted when either limit below is exceeded; 0 disables a limit.
+LOG_BACKUP_COUNT = env.int('LOG_BACKUP_COUNT', default=12)         # max past files kept per log
+LOG_RETENTION_MONTHS = env.int('LOG_RETENTION_MONTHS', default=12)  # max age of a past file in months
+
+DJANGO_LOG_FILE = os.path.join(LOG_DIR, 'django.log')
+DJANGO_DB_LOG_FILE = os.path.join(LOG_DIR, 'django-db.log')
 
 LOGGING = {
     'version': 1,
@@ -220,22 +220,20 @@ LOGGING = {
             'formatter': 'consoleformatter',
         },
         'file': {
-            '()': 'config.logging_config.CustomTimedRotatingFileHandler',
+            '()': 'config.logging_config.MonthlyRotatingFileHandler',
             'filename': DJANGO_LOG_FILE,
-            'when': 'midnight',
-            'interval': 30,
-            'backupCount': 10,
+            'backupCount': LOG_BACKUP_COUNT,
+            'retentionMonths': LOG_RETENTION_MONTHS,
+            'timezone': TIME_ZONE,
             'formatter': 'fileformatter',
-            'namer': namer,
         },
         'db_file': {
-            '()': 'config.logging_config.CustomTimedRotatingFileHandler',
+            '()': 'config.logging_config.MonthlyRotatingFileHandler',
             'filename': DJANGO_DB_LOG_FILE,
-            'when': 'midnight',
-            'interval': 30,
-            'backupCount': 10,
+            'backupCount': LOG_BACKUP_COUNT,
+            'retentionMonths': LOG_RETENTION_MONTHS,
+            'timezone': TIME_ZONE,
             'formatter': 'verbose',
-            'namer': namer,
         },
     },
     'root': {
