@@ -1,13 +1,11 @@
 # Ad Sum - Boilerplate for Django 6
 Ad Sum(AD-sum); **I am present** in Latin.
 
-This project is my boilerplate code for future Django projects. It also contains a sample app and a sample API endpoint.
+This project is my boilerplate code for future Django projects based on Django 6.1. It also contains a sample app and a sample API endpoint.
 
 ## Requirements
-* Python 3.14
-* PostgreSQL 16 or later (18 used in this repository)
-* Django 6.0 or later
-* Django REST Framework 3.15 or later (3.17.1 used in this repository)
+* Python 3.14 or later (Following Django's requirements)
+* PostgreSQL 18 or later
 
 ## Environment Variables
 ### Mandatory
@@ -42,7 +40,7 @@ Below 3 variables are used for PostgreSQL image's own entrypoint. These are for 
 You MUST set two configurations for Hypercorn in `hyperconfig.toml` file. The default values are `debug = true` and `use_reload = true`. It is highly recommended to set these values to `false` in production.
 
 ## Roadmap
-* [ ] Custom ProblemDetails class for DRF
+* [ ] Structured API response
 * [x] OpenAPI Documentation with `drf-spectacular`
 * [ ] Simple CI/CD with GitHub Actions
 * [ ] Sample **Testing** with `pytest` and `pytest-django`
@@ -62,4 +60,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-© 2026 Capella87
+© 2026-2027 Capella87
