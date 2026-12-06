@@ -44,6 +44,11 @@ CORS_EXPOSE_HEADERS += [
 CORS_ALLOW_PRIVATE_NETWORK = True
 
 
+# CSRF settings for development
+
+CSRF_COOKIE_SECURE = False
+
+
 # Static file configuration for development
 
 STATIC_URL = 'static/'

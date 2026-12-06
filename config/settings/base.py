@@ -127,6 +127,23 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_PRIVATE_NETWORK = False
 
 
+# CSRF Settings
+
+CSRF_COOKIE_AGE = 60 * 60 * 24 * 365  # 1 year in seconds
+
+CSRF_COOKIE_SECURE = True
+
+CSRF_COOKIE_HTTPONLY = False
+
+CSRF_COOKIE_SAMESITE = 'Lax'
+
+CSRF_COOKIE_PATH = '/'
+
+CSRF_USE_SESSIONS = False
+
+CSRF_TRUSTED_ORIGINS = env.list('APP_TRUSTED_ORIGINS', default=[])
+
+
 # Session Configurations
 
 SESSION_COOKIE_SECURE = True
