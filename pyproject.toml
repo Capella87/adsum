@@ -16,7 +16,6 @@ dependencies = [
     "hypercorn[h3]>=0.18.0",
     "markdown>=3.11.4",
     "psycopg[binary]>=3.3.9",
-    "pytz>=2026.6",
     "requests>=2.34.2",
     "urllib3>=2.8.0",
 ]
