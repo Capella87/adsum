@@ -44,6 +44,11 @@ CORS_EXPOSE_HEADERS += [
 CORS_ALLOW_PRIVATE_NETWORK = True
 
 
+# Session settings for development
+
+SESSION_COOKIE_SECURE = False
+
+
 # CSRF settings for development
 
 CSRF_COOKIE_SECURE = False

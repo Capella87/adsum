@@ -146,7 +146,22 @@ CSRF_TRUSTED_ORIGINS = env.list('APP_TRUSTED_ORIGINS', default=[])
 
 # Session Configurations
 
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14 # 2 weeks in seconds
+
+SESSION_COOKIE_HTTPONLY = True
+
+SESSION_COOKIE_PATH = '/'
+
+SESSION_COOKIE_SAMESITE = 'Lax'
+
 SESSION_COOKIE_SECURE = True
+
+SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
+
+SESSION_CACHE_ALIAS = 'sessions'
+
+SESSION_SAVE_EVERY_REQUEST = False
+
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
