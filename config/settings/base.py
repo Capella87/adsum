@@ -9,6 +9,8 @@ https://docs.djangoproject.com/en/6.0/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
+from datetime import datetime
+
 from config.settings.base_env import *
 
 
@@ -187,17 +189,21 @@ DATABASES = {
     }
 }
 
+
+from config.logging_config import namer
+
 # Logging Configuration
 LOG_DIR = env('LOG_DIR', default=os.path.join(BASE_DIR, 'logs'))
 os.makedirs(LOG_DIR, exist_ok=True)
+timestamp = datetime.now().strftime('%Y-%m')
 
 # MonthlyRotatingFileHandler turns 'django.log' into 'django.YYYY-MM.log' and
 # starts a new file each calendar month (month computed in TIME_ZONE).
 # Past monthly files are deleted when either limit below is exceeded; 0 disables a limit.
-LOG_BACKUP_COUNT = env.int('LOG_BACKUP_COUNT', default=12)         # max past files kept per log
+LOG_BACKUP_COUNT = env.int('LOG_BACKUP_COUNT', default=10)         # max past files kept per log
 LOG_RETENTION_MONTHS = env.int('LOG_RETENTION_MONTHS', default=12)  # max age of a past file in months
 
-DJANGO_LOG_FILE = os.path.join(LOG_DIR, 'django.log')
+DJANGO_LOG_FILE = os.path.join(LOG_DIR, f'django.{timestamp}.log')
 DJANGO_DB_LOG_FILE = os.path.join(LOG_DIR, 'django-db.log')
 
 LOGGING = {
@@ -240,20 +246,24 @@ LOGGING = {
             'formatter': 'consoleformatter',
         },
         'file': {
-            '()': 'config.logging_config.MonthlyRotatingFileHandler',
+            '()': 'config.logging_config.CustomTimedRotatingFileHandler',
             'filename': DJANGO_LOG_FILE,
+            'when': 'midnight',
+            'interval': 30,
             'backupCount': LOG_BACKUP_COUNT,
-            'retentionMonths': LOG_RETENTION_MONTHS,
-            'timezone': TIME_ZONE,
             'formatter': 'fileformatter',
+            'filters': [],
+            'namer': namer,
         },
         'db_file': {
-            '()': 'config.logging_config.MonthlyRotatingFileHandler',
+            '()': 'config.logging_config.CustomTimedRotatingFileHandler',
             'filename': DJANGO_DB_LOG_FILE,
+            'when': 'midnight',
+            'interval': 30,
             'backupCount': LOG_BACKUP_COUNT,
-            'retentionMonths': LOG_RETENTION_MONTHS,
-            'timezone': TIME_ZONE,
             'formatter': 'verbose',
+            'filters': [],
+            'namer': namer,
         },
     },
     'root': {
@@ -266,6 +276,15 @@ LOGGING = {
             'level': os.getenv('DJANGO_LOG_LEVEL', 'INFO'),
             'propagate': False,
         },
+        'apps': {
+            'handlers': ['console', 'file'],
+            'level': os.getenv('DJANGO_LOG_LEVEL', 'INFO'),
+            'propagate': False,
+        },
+
+        'urllib3': {
+            'level': 'ERROR',
+        }
     }
 }
 
