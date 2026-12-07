@@ -40,8 +40,8 @@ INSTALLED_APPS = [
     'django_filters',
     'corsheaders',
     'drf_spectacular',
-    'drf_spectacular_sidecar'
     'drf_spectacular_sidecar',
+    'post_office',
     'django_redis',
 
     # Local apps
@@ -294,6 +294,36 @@ LOGGING = {
         }
     }
 }
+
+
+# Mail settings
+
+DEFAULT_SUPPORT_EMAIL_ADDRESS = env('DEFAULT_SUPPORT_EMAIL_ADDRESS', default=f'support@local')
+
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default=f'Adsum <noreply@local>')
+
+MAILERS = {
+    'default': {
+        'BACKEND': 'post_office.EmailBackend',
+    },
+    'smtp': {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': env('EMAIL_HOST', default='localhost'),
+            'port': env.int('EMAIL_PORT', default=587),
+            # Django logs in only when both are set; empty means no SMTP AUTH.
+            'username': env('EMAIL_HOST_USER', default=''),
+            'password': env('EMAIL_HOST_PASSWORD', default=''),
+            'use_tls': True,
+        }
+    }
+}
+
+POST_OFFICE = {
+    'DEFAULT_MAILER': 'smtp',
+    'CELERY_ENABLED': False,
+}
+
 
 # Authentication Backends
 AUTHENTICATION_BACKENDS = (

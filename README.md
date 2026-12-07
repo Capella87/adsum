@@ -21,6 +21,17 @@ This project is my boilerplate code for future Django projects based on Django 6
 * `ALLOWED_HOSTS` (.env) - The allowed hosts for Django. The default value is an empty value. You MUST set this value, otherwise the app won't work at all.
 * `APP_TRUSTED_ORIGINS` (.env) - The trusted origins for Django CSRF protection. The default value is an empty list. You can set this to a comma-separated list of trusted origins, e.g., `localhost,https://example.com`.
 
+Redis-related variables
+* `REDIS_URL` (.env) - The Redis URL of the `sessions` cache (`CACHES` in `config/settings/base.py`), e.g. `redis://:<REDIS_PASSWORD>@localhost:6379/1` when running outside Docker. Defaults to `redis://localhost:6379/1`, which has no password.
+
+Mail Configurations
+* `DEFAULT_SUPPORT_EMAIL_ADDRESS` (.env) - The support email address used in account-related emails. The default value is `support@{APP_SLUG}.local`.
+* `DEFAULT_FROM_EMAIL` (.env) - The sender address of outgoing mail. The default value is `Gemma <noreply@{APP_SLUG}.local>`.
+* `EMAIL_HOST` (.env) - The SMTP server that `django-post_office` delivers through. The default value is `localhost`. For the docker-mailserver in `capella-infra`, use its `MAIL_HOSTNAME`, e.g. `mail.example.com`. The connection always uses STARTTLS and verifies the certificate against this name, so use the name the certificate covers, not an IP address. `config.settings.development` ignores this and the three below unless `DEV_MAILER` is `smtp`.
+* `EMAIL_PORT` (.env) - The SMTP port. The default value is `587`, the submission port the `capella-infra` docker-mailserver publishes for servers other than its own.
+* `EMAIL_HOST_USER` (.env) - The SMTP login, e.g. `noreply@example.com`: an account created on the mail server with `setup email add`. The default value is an empty value. Django logs in only when both this and `EMAIL_HOST_PASSWORD` are set; port `587` refuses every client that has not. Use the same address in `DEFAULT_FROM_EMAIL`.
+* `EMAIL_HOST_PASSWORD` (.env) - The password of `EMAIL_HOST_USER`. The default value is an empty value. After changing it on the mail server with `setup email update`, update it here and recreate the Celery worker with `docker compose up -d worker`, which is the process that connects to the server. `docker compose restart` keeps the old environment.
+
 ### Optional
 * `CUSTOM_ENV_NAME` (OS environment variables) - The name of the environment file to use. The default value is `.env`.
 * `DB_TEST_NAME` (.env) - The database name for testing. The default value is `adsum_test`.
