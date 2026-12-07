@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'drf_spectacular',
     'drf_spectacular_sidecar'
+    'drf_spectacular_sidecar',
+    'django_redis',
 
     # Local apps
 ]
@@ -421,7 +423,24 @@ PREPEND_WWW = False
 # Cache Settings
 
 CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+    },
+    'sessions': {
+        'BACKEND': 'django_redis.cache.RedisCache',
+        'LOCATION': env('REDIS_URL', default='redis://localhost:6379/1'),
+        'KEY_PREFIX': 'session',
+        'OPTIONS': {
+            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+            'IGNORE_EXCEPTIONS': False,
+            'SERIALIZER': 'django_redis.serializers.json.JSONSerializer',
+            'SOCKET_CONNECT_TIMEOUT': 2,
+            'SOCKET_TIMEOUT': 2,
+            'CONNECTION_POOL_KWARGS': {
+                'max_connections': 50,
+                'health_check_interval': 30,
+            }
+
+        }
     }
 }
