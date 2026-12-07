@@ -19,6 +19,7 @@ This project is my boilerplate code for future Django projects based on Django 6
 * `DB_USER` (.env) - The database user. The default value is `manager`.
 * `DB_PASSWORD` (.env) - The database password. The default value is an empty value. You MUST set this value, otherwise the app won't work at all.
 * `ALLOWED_HOSTS` (.env) - The allowed hosts for Django. The default value is an empty value. You MUST set this value, otherwise the app won't work at all.
+* `APP_TRUSTED_ORIGINS` (.env) - The trusted origins for Django CSRF protection. The default value is an empty list. You can set this to a comma-separated list of trusted origins, e.g., `localhost,https://example.com`.
 
 ### Optional
 * `CUSTOM_ENV_NAME` (OS environment variables) - The name of the environment file to use. The default value is `.env`.

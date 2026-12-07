@@ -165,6 +165,8 @@ SESSION_SAVE_EVERY_REQUEST = False
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
+USE_X_FORWARDED_HOST = True
+
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
