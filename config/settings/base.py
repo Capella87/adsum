@@ -183,8 +183,13 @@ DATABASES = {
         'NAME': env('DB_NAME', default='adsum'),
         'USER': env('DB_USER', default='admin'),
         'PASSWORD': env('DB_PASSWORD'),
+        'ATOMIC_REQUESTS': True,
+        'CONN_MAX_AGE': 0,
         'TEST': {
             'NAME': env('DB_TEST_NAME', default='test_adsum'),
+        },
+        'OPTIONS': {
+            'pool': True,
         }
     }
 }
